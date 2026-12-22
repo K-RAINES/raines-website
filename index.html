@@ -1232,24 +1232,57 @@
             to { opacity: 1 }
         }
         .video-container {
-            position: relative;
-            padding-bottom: 56.25%; /* 16:9 aspect ratio */
-            height: 0;
-            overflow: hidden;
-            max-width: 900px;
+            width: 100%;
+            max-width: 960px;
+            aspect-ratio: 16 / 9;
+            height: auto;
             margin: 40px auto;
             border-radius: 18px;
             overflow: hidden;
             box-shadow: 0 8px 25px rgba(0,0,0,0.15);
         }
         .video-container iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
             width: 100%;
             height: 100%;
             border: 0;
+            display: block;
         }
+        .review-lang-toggle {
+            display: inline-flex;
+            gap: 6px;
+            padding: 4px;
+            margin: 0 0 18px;
+            border: 1px solid rgba(106, 90, 205, 0.22);
+            border-radius: 999px;
+            background: rgba(230, 230, 250, 0.58);
+        }
+        .review-lang-toggle button {
+            border: 0;
+            border-radius: 999px;
+            padding: 0.45rem 0.75rem;
+            background: transparent;
+            font-weight: 800;
+            color: #5d5f76;
+            cursor: pointer;
+        }
+        .review-lang-toggle button.active {
+            background: linear-gradient(135deg, #6A5ACD, #e91e63);
+            color: #fff;
+        }
+        .dark .review-lang-toggle {
+            background: rgba(0, 0, 0, 0.22);
+            border-color: rgba(216, 191, 216, 0.28);
+        }
+        .dark .review-lang-toggle button {
+            color: #d8d8e8;
+        }
+        #year-review-2026 .review-ko { display: none; }
+        #year-review-2026.lang-ko .review-en { display: none; }
+        #year-review-2026.lang-ko div.review-ko,
+        #year-review-2026.lang-ko h2.review-ko,
+        #year-review-2026.lang-ko p.review-ko { display: block; }
+        #year-review-2026.lang-ko a.review-ko { display: inline-block; }
+        #year-review-2026.lang-ko { word-break: keep-all; overflow-wrap: break-word; }
     </style>
 </head>
 <body>
@@ -1275,6 +1308,7 @@
                     <a href="#events" class="dropbtn">Events <i class="fas fa-caret-down"></i></a>
                     <div class="dropdown-content">
                         <a href="2026-review.html">2026 Year in Review</a>
+                        <a href="2025-review.html">2025 Year in Review</a>
                         <a href="from-models-to-machines-2026-recap.html">From Models to Machines Recap</a>
                         <a href="skillthon-2026-recap.html">Skillthon 2026 Recap</a>
                         <a href="#events">Past Events</a>
@@ -1315,17 +1349,17 @@
         <section id="updates">
             <h2>Stories & Updates</h2>
             <p class="about-us-details">
-                Longer recaps, annual reviews, and community stories from K-RAINES programs.
-                <em class="translation">K-RAINES 프로그램의 행사 recap, 연간 리뷰, 커뮤니티 스토리를 모아둔 공간입니다.</em>
+                Event recaps, annual reviews, and community stories from K-RAINES.
+                <em class="translation">K-RAINES의 행사 리캡, 연말 회고, 그리고 커뮤니티의 이야기를 모아둔 공간입니다.</em>
             </p>
             <div class="updates-grid">
                 <a class="update-card" href="2026-review.html">
                     <img src="assets/event_120826/20261208_K-RAINES_CoffeeChat_02.jpg" alt="K-RAINES members at the December 2026 year-end coffee chat">
                     <div class="update-card-content">
-                        <p class="update-kicker">Year Review</p>
-                        <h3>2026 Year in Review</h3>
-                        <p>Seven community gatherings in 2026, from Deep Tech Connect and Skillthon to the Boston K-Robotics Forum and three CIC Cambridge coffee chats.</p>
-                        <span class="read-more">Read review</span>
+                        <p class="update-kicker">Year in Review<em class="translation">연말 회고</em></p>
+                        <h3>2026 Year in Review<em class="translation">2026년 연말 회고</em></h3>
+                        <p>Seven gatherings across Cambridge, Boston, and Newton—from Deep Tech Connect and Skillthon to the Boston K-Robotics Forum and three CIC coffee chats.<em class="translation">딥테크 커넥트와 스킬톤, 보스턴 K-로보틱스 포럼, 그리고 세 번의 CIC 커피챗까지—2026년 함께한 일곱 번의 만남을 돌아봅니다.</em></p>
+                        <span class="read-more">Read the review<em class="translation">회고 보기</em></span>
                     </div>
                 </a>
                 <a class="update-card" href="from-models-to-machines-2026-recap.html">
@@ -1346,7 +1380,7 @@
                         <span class="read-more">Read recap</span>
                     </div>
                 </a>
-                <a class="update-card" href="#year-review">
+                <a class="update-card" href="2025-review.html">
                     <img src="assets/year_one_review_slides_2025/KRAINES - Year One (2025 review) - updated v2-0.png" alt="K-RAINES 2025 Year in Review cover slide">
                     <div class="update-card-content">
                         <p class="update-kicker">Year Review</p>
@@ -1656,22 +1690,23 @@
         </section>
 
         <section id="year-review-2026">
-            <h2>2026 Year in Review</h2>
+            <h2 class="review-en">2026 Year in Review</h2>
+            <h2 class="review-ko">2026년 연말 회고</h2>
             <div class="event">
-                <h4>K-RAINES 2026 Year in Review<em class="translation">K-RAINES 2026년 연말 회고</em></h4>
-                    <p>
-                        In 2026, K-RAINES continued as a nonprofit expert network connecting Korean and Korea-connected professionals in robotics and AI across New England. The year brought seven community gatherings, from a spring deep-tech evening in Cambridge to a flagship physical AI forum in Boston and a year-end coffee chat.
-                        <em class="translation">
-                            2026년에도 K-RAINES는 뉴잉글랜드의 로보틱스 및 AI 분야 한국 및 한국과 연결된 전문가를 잇는 비영리 전문가 네트워크로 함께했습니다. 케임브리지의 봄철 딥테크 행사부터 보스턴의 플래그십 Physical AI 포럼, 연말 커피챗까지 일곱 차례 커뮤니티 모임을 가졌습니다.
-                        </em>
-                    </p>
+                <div class="review-lang-toggle" aria-label="Language toggle">
+                    <button type="button" class="active" data-review-lang="en">EN</button>
+                    <button type="button" data-review-lang="ko">KR</button>
+                </div>
+                <div class="review-en">
+                    <h4>A Year of Deeper Roots and New Bridges</h4>
+                    <p>In 2026, K-RAINES continued its journey as a nonprofit expert network connecting Korean and Korea-connected professionals in robotics and AI across New England. Across seven gatherings—from a March deep-tech evening in Cambridge to our flagship physical AI forum in Boston and a warm year-end coffee chat—our community turned shared curiosity into lasting collaboration.</p>
 
                     <h5 style="margin-top: 30px; color: #6A5ACD; font-size: 1.3em;">2026 at a Glance</h5>
                     <ul style="line-height: 2; margin: 20px 0;">
                         <li><strong>Seven gatherings:</strong> Community programs across Cambridge, Boston, and Newton</li>
-                        <li><strong>Skillthon 2026:</strong> 7 final presentations after a hands-on agentic AI build session</li>
+                        <li><strong>Skillthon 2026:</strong> 7 final live demos following a hands-on agentic AI build session</li>
                         <li><strong>Coffee chats:</strong> Three CIC Cambridge coffee chats in May, July, and December</li>
-                        <li><strong>Partnership:</strong> Four-party MOU with REPA, DMI, and Global Robot Cluster</li>
+                        <li><strong>Cross-border partnership:</strong> Four-party MOU with REPA, DMI, and Global Robot Cluster</li>
                     </ul>
 
                     <h5 style="margin-top: 30px; color: #6A5ACD; font-size: 1.3em;">Key Milestones</h5>
@@ -1680,38 +1715,53 @@
                         <li><strong>May 13:</strong> Spring Coffee Chat at CIC Cambridge</li>
                         <li><strong>May 21:</strong> Skillthon 2026 at CIC Kendall Square</li>
                         <li><strong>July 29:</strong> Summer Coffee Chat at CIC Cambridge</li>
-                        <li><strong>September 17:</strong> From Prompt to Practice at the Consulate General of the Republic of Korea in Boston, with a keynote by Prof. Taskin Padir and 4 member lightning talks</li>
-                        <li><strong>November 17:</strong> From Models to Machines at Morgan Lewis in Boston</li>
+                        <li><strong>September 17:</strong> From Prompt to Practice at the Consulate General of the Republic of Korea in Boston (Newton), featuring a keynote by Prof. Taskin Padir and 4 member lightning talks</li>
+                        <li><strong>November 17:</strong> From Models to Machines (Boston K-Robotics Forum) at Morgan Lewis in Boston</li>
                         <li><strong>December 8:</strong> Year-End Coffee Chat at CIC Cambridge</li>
                     </ul>
 
-                    <p style="margin-top: 30px;">
-                        Thank you to our members, speakers, and the partners and sponsors who made 2026 possible: the Consulate General of the Republic of Korea in Boston, the Overseas Koreans Agency, TIPA, REPA, KEIT, Future Play, Rainbow Robotics, DMI, Global Robot Cluster, KHIDI USA, Morgan Lewis, and CIC.
-                        <em class="translation">
-                            2026년을 함께해 주신 회원, 연사, 그리고 파트너·후원 기관인 주보스턴 대한민국 총영사관, 재외동포청, TIPA, REPA, KEIT, Future Play, Rainbow Robotics, DMI, Global Robot Cluster, KHIDI USA, Morgan Lewis, CIC에 감사드립니다.
-                        </em>
-                    </p>
+                    <p style="margin-top: 30px;">Our sincere thanks to the members, speakers, and twelve partners and sponsors who made 2026 possible: the Consulate General of the Republic of Korea in Boston, the Overseas Koreans Agency, TIPA, REPA, KEIT, Future Play, Rainbow Robotics, DMI, Global Robot Cluster, KHIDI USA, Morgan Lewis, and CIC.</p>
 
-                    <p style="margin-top: 20px;">
-                        Looking ahead to 2027, member-led study groups start in January, CIC coffee chats will continue, and we plan joint programs and hackathons with Boston-area and Korean partners.
-                        <em class="translation">
-                            2027년에는 1월부터 회원 주도 스터디 그룹을 시작하고, CIC 커피챗을 이어가며, 보스턴 지역 및 한국 파트너와 공동 프로그램과 해커톤을 추진합니다.
-                        </em>
-                    </p>
+                    <p style="margin-top: 20px;">Looking ahead to 2027, member-led study groups kick off in January, CIC coffee chats will continue as a regular fixture, and we are preparing joint programs and hackathons with partners in Boston and Korea.</p>
+                </div>
+                <div class="review-ko">
+                    <h4>더 깊어진 뿌리, 새롭게 놓은 다리</h4>
+                    <p>2026년에도 K-RAINES는 뉴잉글랜드 전역에서 로보틱스와 AI를 연구하고 현장을 이끄는 한인 및 한국과 인연을 맺은 전문가들이 함께하는 비영리 전문가 네트워크로 걸어왔습니다. 3월 케임브리지의 딥테크 세미나부터 보스턴의 플래그십 피지컬 AI 포럼, 그리고 따뜻한 연말 커피챗까지 일곱 차례의 만남 속에서 서로의 호기심은 단단한 협력으로 이어졌습니다.</p>
+
+                    <h5 style="margin-top: 30px; color: #6A5ACD; font-size: 1.3em;">한눈에 보는 2026</h5>
+                    <ul style="line-height: 2; margin: 20px 0;">
+                        <li><strong>일곱 번의 만남:</strong> 케임브리지, 보스턴, 뉴턴에서 열린 7회 커뮤니티 프로그램</li>
+                        <li><strong>스킬톤 2026:</strong> 에이전틱 AI 실습 빌드 세션과 7편의 라이브 데모 최종 발표</li>
+                        <li><strong>CIC 커피챗:</strong> 5월, 7월, 12월 세 차례 이어진 CIC Cambridge 커피챗</li>
+                        <li><strong>글로벌 파트너십:</strong> REPA, DMI, Global Robot Cluster와의 4자 업무협약(MOU) 체결</li>
+                    </ul>
+
+                    <h5 style="margin-top: 30px; color: #6A5ACD; font-size: 1.3em;">주요 발자취</h5>
+                    <ul style="line-height: 2; margin: 20px 0;">
+                        <li><strong>3월 8일:</strong> 딥테크 커넥트 (CIC Cambridge)</li>
+                        <li><strong>5월 13일:</strong> 봄 커피챗 (CIC Cambridge)</li>
+                        <li><strong>5월 21일:</strong> 스킬톤 2026 (CIC Kendall Square)</li>
+                        <li><strong>7월 29일:</strong> 여름 커피챗 (CIC Cambridge)</li>
+                        <li><strong>9월 17일:</strong> From Prompt to Practice (주보스턴 대한민국 총영사관, Newton) — Taskin Padir 교수 기조강연 및 회원 라이트닝 토크 4편</li>
+                        <li><strong>11월 17일:</strong> From Models to Machines / 보스턴 K-로보틱스 포럼 (Morgan Lewis, Boston)</li>
+                        <li><strong>12월 8일:</strong> 연말 커피챗 (CIC Cambridge)</li>
+                    </ul>
+
+                    <p style="margin-top: 30px;">2026년을 함께 만들어 주신 회원과 연사분들, 그리고 열두 곳의 파트너·후원 기관—주보스턴 대한민국 총영사관, 재외동포청, TIPA, REPA, KEIT, Future Play, 레인보우로보틱스, DMI, Global Robot Cluster, KHIDI USA, Morgan Lewis, CIC—에 깊이 감사드립니다.</p>
+
+                    <p style="margin-top: 20px;">다가오는 2027년에는 1월 회원 주도 스터디 그룹을 시작으로 CIC 커피챗을 정기적으로 이어가며, 보스턴 지역 및 한국 파트너 기관들과 공동 프로그램과 해커톤을 함께 만들어 갈 예정입니다.</p>
+                </div>
 
                     <div class="video-container">
-                        <iframe width="560" height="315" src="https://www.youtube.com/embed/eVWZ0gPpHPk" title="K-RAINES 2026 Year in Review" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        <iframe src="https://www.youtube.com/embed/eVWZ0gPpHPk" title="K-RAINES 2026 Year in Review" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                     </div>
 
-                    <p style="margin-top: 30px; font-style: italic; color: #666;">
-                        The full 2026 Year in Review gathers the timeline, photographs, partner thanks, and the year-in-review video in one place.
-                        <em class="translation">
-                            전체 2026 Year in Review에는 타임라인, 사진, 파트너 감사 인사, 연말 회고 영상이 함께 정리되어 있습니다.
-                        </em>
-                    </p>
+                    <p class="review-en" style="margin-top: 30px; font-style: italic; color: #666;">Explore the full 2026 Year in Review for the complete timeline, event photography, partner tributes, and our year-in-review film.</p>
+                    <p class="review-ko" style="margin-top: 30px; font-style: italic; color: #666;">전체 2026년 연말 회고 페이지에서 타임라인, 현장 사진, 파트너 감사 인사, 그리고 연말 회고 영상을 한눈에 만나보실 수 있습니다.</p>
 
                     <p style="text-align: center; margin-top: 20px;">
-                        <a href="2026-review.html" class="contact-button">Read the 2026 Year in Review</a>
+                        <a href="2026-review.html" class="contact-button review-en">Read the 2026 Year in Review</a>
+                        <a href="2026-review.html" class="contact-button review-ko">2026년 연말 회고 전체 보기</a>
                     </p>
             </div>
         </section>
@@ -1817,6 +1867,10 @@
                         <a class="prev" onclick="plusSlides(-1, 'yearreview')">&#10094;</a>
                         <a class="next" onclick="plusSlides(1, 'yearreview')">&#10095;</a>
                     </div>
+
+                    <p style="text-align: center; margin-top: 20px;">
+                        <a href="2025-review.html" class="contact-button">Read the 2025 Year in Review</a>
+                    </p>
             </div>
         </section>
 
@@ -2597,6 +2651,14 @@
         Object.keys(slideshows).forEach(slideshowId => {
             showSlides(slideshowId);
         });
+
+        const reviewLangButtons = document.querySelectorAll('[data-review-lang]');
+        const reviewSection = document.getElementById('year-review-2026');
+        reviewLangButtons.forEach(btn => btn.addEventListener('click', () => {
+            const lang = btn.dataset.reviewLang;
+            reviewSection.classList.toggle('lang-ko', lang === 'ko');
+            reviewLangButtons.forEach(b => b.classList.toggle('active', b === btn));
+        }));
 
         function toggleTheme() {
             document.body.classList.toggle('dark');
